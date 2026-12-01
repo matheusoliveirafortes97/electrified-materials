@@ -1,7 +1,8 @@
 (() => {
   const S = window.SITE || {};
   const reduzir = !!window.EMCO_REDUZIR;
-  const celular = matchMedia("(max-width: 760px)").matches;
+  const E = window.EMCO;
+  const celular = E.celular; // r18: mesmo ponto de quebra do CSS (860px)
 
 
   /* ── Rolagem que toca o vídeo ─────────────────────────────────────────── */
@@ -14,7 +15,8 @@
     const src = (i) => padrao.replace("{n}", String(i + 1).padStart(4, "0"));
     const quadros = new Array(total);
     const momentos = [...cine.querySelectorAll(".momento")];
-    let alvo = 0, atual = 0, desenhado = -1;
+    const camM = celular ? E.camera(S.frames.camMobile) : null; // r18: enquadramento próprio do celular
+    let alvo = 0, atual = 0, desenhado = -1, naTela = true;
 
     const carregar = (i) => {
       if (quadros[i]) return quadros[i];
@@ -45,9 +47,7 @@
     };
 
     const ajustar = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(canvas.clientWidth * dpr);
-      canvas.height = Math.round(canvas.clientHeight * dpr);
+      if (!E.dimensionar(canvas)) return;
       desenhado = -1;
       desenhar(Math.round(atual), true);
     };
@@ -57,6 +57,7 @@
       if (j < 0 || (j === desenhado && !forcar)) return;
       const img = quadros[j];
       const cw = canvas.width, ch = canvas.height;
+      if (camM) { E.desenhar(ctx, img, cw, ch, camM, total > 1 ? j / (total - 1) : 0); desenhado = j; return; }
       const escala = Math.max(cw / img.naturalWidth, ch / img.naturalHeight); // "cover"
       const w = img.naturalWidth * escala, h = img.naturalHeight * escala;
       ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
@@ -65,7 +66,7 @@
 
     const progresso = () => {
       const r = cine.getBoundingClientRect();
-      const curso = cine.offsetHeight - innerHeight;
+      const curso = cine.offsetHeight - E.vh();
       return Math.min(1, Math.max(0, -r.top / (curso || 1)));
     };
 
@@ -83,13 +84,17 @@
       if (Math.abs(alvo - atual) < 0.05) atual = alvo;
       desenhar(Math.round(atual));
       atualizarMomentos(atual / (total - 1));
-      requestAnimationFrame(quadro);
+      if (naTela) requestAnimationFrame(quadro);
     };
 
     addEventListener("resize", ajustar);
     ajustar();
     if (reduzir) atualizarMomentos(0);
-    else requestAnimationFrame(quadro);
+    else {
+      // r18: o laço só roda com a abertura na tela (antes rodava a página inteira)
+      new IntersectionObserver(([e]) => { const antes = naTela; naTela = e.isIntersecting; if (naTela && !antes) requestAnimationFrame(quadro); }, { rootMargin: "10% 0px" }).observe(cine);
+      requestAnimationFrame(quadro);
+    }
   }
 
   /* ── Parallax leve nas artes ──────────────────────────────────────────── */
@@ -126,6 +131,31 @@
   document.querySelectorAll(".revelar").forEach((el) => io.observe(el));
   document.querySelectorAll("[data-ano]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
+  /* ── r18 · Menu do celular: abre em tela cheia, fecha no link, no Esc ou no botão ── */
+  const botaoMenu = document.querySelector(".menu-botao");
+  const menu = document.getElementById("menu-principal");
+  if (botaoMenu && menu) {
+    const raiz = document.documentElement;
+    const focaveis = () => [botaoMenu, ...menu.querySelectorAll("a, button")];
+    const abrir = (sim) => {
+      raiz.classList.toggle("menu-aberto", sim);
+      botaoMenu.setAttribute("aria-expanded", String(sim));
+      if (sim) setTimeout(() => menu.querySelector("a")?.focus({ preventScroll: true }), 80);
+    };
+    botaoMenu.addEventListener("click", () => abrir(!raiz.classList.contains("menu-aberto")));
+    menu.addEventListener("click", (e) => { if (e.target.closest("a")) abrir(false); });
+    addEventListener("keydown", (e) => {
+      if (!raiz.classList.contains("menu-aberto")) return;
+      if (e.key === "Escape") { abrir(false); botaoMenu.focus(); }
+      if (e.key === "Tab") { // o foco fica dentro do menu aberto
+        const f = focaveis().filter((el) => el.offsetParent !== null), i = f.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+      }
+    });
+    matchMedia("(max-width: 860px)").addEventListener("change", (m) => { if (!m.matches) abrir(false); });
+  }
+
   /* ── WhatsApp ─────────────────────────────────────────────────────────── */
   if (whats && S.whatsapp) {
     const num = String(S.whatsapp.numero || "").replace(/\D/g, "");
@@ -147,8 +177,10 @@
       form.querySelectorAll("[required]").forEach((c) => {
         const ok = c.type === "email" ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.value) : c.value.trim().length > 1;
         c.closest(".campo").classList.toggle("erro", !ok);
+        c.setAttribute("aria-invalid", String(!ok));
         if (!ok) valido = false;
       });
+      if (!valido) { form.querySelector(".erro input, .erro textarea")?.focus({ preventScroll: false }); }
       if (!valido) return avisar(pt() ? "Confira os campos destacados." : "Please check the highlighted fields.", "falha");
 
       const dados = Object.fromEntries(new FormData(form));

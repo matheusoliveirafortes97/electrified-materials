@@ -4,7 +4,8 @@
    e mostra o quadro já carregado mais próximo enquanto o resto chega. */
 (() => {
   const reduzir = !!window.EMCO_REDUZIR;
-  const celular = matchMedia("(max-width: 760px)").matches;
+  const E = window.EMCO;
+  const celular = E.celular; // r18: mesmo ponto de quebra do CSS (860px)
 
   document.querySelectorAll(".travessia").forEach((sec) => {
     const canvas = sec.querySelector("canvas");
@@ -14,6 +15,8 @@
     const src = (i) => padrao.replace("{n}", String(i + 1).padStart(4, "0"));
     const quadros = new Array(total);
     const legendas = [...sec.querySelectorAll(".travessia-legenda")];
+    const camM = celular ? E.camera(sec.dataset.camMobile) : null;
+    const palco = sec.querySelector(".travessia-palco");
     let atual = 0, desenhado = -1, iniciado = false, visivel = false;
 
     const pronto = (i) => quadros[i] && quadros[i].complete && quadros[i].naturalWidth;
@@ -50,20 +53,20 @@
       if (j < 0 || (j === desenhado && !forcar)) return;
       const img = quadros[j];
       const cw = canvas.width, ch = canvas.height;
+      if (camM) {
+        E.desenhar(ctx, img, cw, ch, camM, total > 1 ? j / (total - 1) : 0);
+        if (palco.style.backgroundImage !== "none") palco.style.backgroundImage = "none"; // a imagem de espera não aparece nas bordas
+        desenhado = j; return;
+      }
       const e = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
       const w = img.naturalWidth * e, h = img.naturalHeight * e;
       ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
       desenhado = j;
     }
-    const ajustar = () => {
-      const dpr = Math.min(devicePixelRatio || 1, 2);
-      canvas.width = Math.round(canvas.clientWidth * dpr);
-      canvas.height = Math.round(canvas.clientHeight * dpr);
-      desenhar(true);
-    };
+    const ajustar = () => { if (E.dimensionar(canvas)) desenhar(true); };
     const progresso = () => {
       const r = sec.getBoundingClientRect();
-      const curso = sec.offsetHeight - innerHeight;
+      const curso = sec.offsetHeight - E.vh();
       return Math.min(1, Math.max(0, -r.top / (curso || 1)));
     };
 

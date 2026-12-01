@@ -63,7 +63,7 @@
     const mover = () => {
       pedido = false;
       const r = faixa.getBoundingClientRect();
-      const curso = faixa.offsetHeight - innerHeight;
+      const curso = faixa.offsetHeight - window.EMCO.vh(); // r18: altura estável no celular
       const p = Math.min(1, Math.max(0, -r.top / (curso || 1)));
       const distancia = Math.max(0, trilho.scrollWidth - innerWidth);
       trilho.style.transform = `translate3d(${(-p * distancia).toFixed(1)}px, 0, 0)`;

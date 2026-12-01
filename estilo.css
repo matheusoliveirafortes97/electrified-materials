@@ -172,7 +172,7 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
   padding: 14px 16px; transition: border-color .3s, background .3s; resize: vertical;
 }
 .campo input:focus, .campo textarea:focus { outline: none; border-color: var(--acento); background: #fff; }
-.campo.erro input { border-color: #c0392b; }
+.campo.erro input, .campo.erro textarea { border-color: #c0392b; }
 .pote { position: absolute; left: -9999px; }
 .form-status { min-height: 1.4em; margin: 0; font-size: 14px; }
 .form-status.ok { color: var(--acento); }
@@ -421,3 +421,126 @@ html.mov-reduzido .travessia-legenda { opacity: 1; transform: translate(-50%, 0)
 .saida-rotulo.centro { translate: -50% -50%; }
 .saida-rotulo.centro::before { display: none; }
 @media (max-width: 860px) { .saida-rotulo.centro { font-size: 12px; padding: 4px 9px; gap: 5px; } .saida-rotulo.centro b { font-size: 14px; } }
+
+/* ══ r18 · Experiência no celular ══════════════════════════════════════════
+   Tudo abaixo vale só até 860px (mesmo ponto de quebra dos scripts). O desktop não muda. */
+.menu-botao { display: none; }
+
+@media (max-width: 860px) {
+  /* ── Topo: logo + botão de menu; respeita o recorte do iPhone ── */
+  .topo { padding: max(12px, env(safe-area-inset-top)) max(var(--gutter), env(safe-area-inset-right)) 12px max(var(--gutter), env(safe-area-inset-left)); }
+  .marca-logo { height: 46px; }
+  .marca { position: relative; z-index: 2; }
+  .menu-botao {
+    position: relative; z-index: 2; display: inline-flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px; margin-right: -6px; padding: 0; border: 0; border-radius: 999px; background: none; color: var(--texto); cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .menu-botao > span:not(.menu-botao-linhas) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .menu-botao-linhas { position: relative; width: 24px; height: 12px; }
+  .menu-botao-linhas i { position: absolute; left: 0; right: 0; height: 1.6px; border-radius: 2px; background: currentColor; transition: transform .45s var(--ease), top .45s var(--ease), left .45s var(--ease); }
+  .menu-botao-linhas i:first-child { top: 0; }
+  .menu-botao-linhas i:last-child { top: 10.4px; left: 8px; }
+  .menu-aberto .menu-botao-linhas i:first-child { top: 5.2px; transform: rotate(45deg); }
+  .menu-aberto .menu-botao-linhas i:last-child { top: 5.2px; left: 0; transform: rotate(-45deg); }
+
+  /* menu em tela cheia, vidro claro da marca */
+  .menu, .menu a:not(.menu-cta) { display: flex; }
+  .menu {
+    position: fixed; inset: 0; z-index: 1; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0;
+    padding: calc(max(12px, env(safe-area-inset-top)) + 92px) max(var(--gutter), env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left));
+    background: rgb(242 244 247 / .95); -webkit-backdrop-filter: blur(22px) saturate(1.1); backdrop-filter: blur(22px) saturate(1.1);
+    font-size: 16px; letter-spacing: 0; overflow-y: auto; overscroll-behavior: contain;
+    visibility: hidden; opacity: 0; clip-path: inset(0 0 100% 0);
+    transition: opacity .45s var(--ease), clip-path .6s var(--ease), visibility 0s linear .6s;
+  }
+  .menu-aberto .menu { visibility: visible; opacity: 1; clip-path: inset(0); transition: opacity .35s var(--ease), clip-path .6s var(--ease), visibility 0s; }
+  .menu a:not(.menu-cta) {
+    align-items: center; min-height: 64px; padding: 10px 0; border-bottom: 1px solid var(--linha); opacity: 1;
+    font: 650 clamp(28px, 8.4vw, 38px)/1.1 var(--fonte-titulo); font-stretch: 112%; letter-spacing: -.015em;
+  }
+  .menu a:not(.menu-cta)::after { content: "\2192"; margin-left: auto; font: 400 20px/1 var(--fonte-texto); color: var(--acento); }
+  .menu > * { transform: translateY(14px); opacity: 0; transition: transform .6s var(--ease), opacity .5s var(--ease); }
+  .menu-aberto .menu > * { transform: none; opacity: 1; }
+  .menu-aberto .menu > :nth-child(2) { transition-delay: .06s; } .menu-aberto .menu > :nth-child(3) { transition-delay: .12s; }
+  .menu-aberto .menu > :nth-child(4) { transition-delay: .18s; } .menu-aberto .menu > :nth-child(5) { transition-delay: .22s; }
+  .menu .idioma { align-self: flex-start; margin: 28px 0 0; min-height: 44px; padding: 0 18px; font-size: 14px; }
+  .menu .menu-cta { display: flex; justify-content: center; align-items: center; min-height: 54px; margin-top: auto; font-size: 16px; font-weight: 600; }
+  html.menu-aberto, .menu-aberto body { overflow: hidden; }
+  .menu-aberto .topo { background: transparent; border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .menu-aberto .whats { transform: scale(0); }
+
+  /* ── Tipografia ── */
+  .painel { padding: clamp(18px, 5vw, 26px); }
+  .rotulo { font-size: 11px; margin-bottom: 12px; }
+  .titulo-abertura { font-size: clamp(28px, 8.6vw, 40px); line-height: 1.06; }
+  .apoio { font-size: 16px; line-height: 1.55; }
+  .destaque { font-size: clamp(22px, 6.6vw, 30px); }
+  h2 { font-size: clamp(26px, 7.6vw, 36px); }
+  h3 { font-size: clamp(19px, 5.4vw, 22px); }
+  .historia .painel p { font-size: 15.5px; line-height: 1.55; }
+
+  /* ── Abertura: texto acima do botão flutuante e da área segura ── */
+  .momento, .momento--direita { bottom: calc(env(safe-area-inset-bottom) + 92px); }
+  .cine-dica { bottom: calc(env(safe-area-inset-bottom) + 18px); }
+  .momento .painel { padding: 20px 22px; }
+
+  /* ── Capítulos: vídeo em toda a largura, texto embaixo ── */
+  .historia-palco .arte--direita, .historia-palco .arte--esquerda { top: calc(env(safe-area-inset-top) + 56px); height: 60%; }
+  .imersivo .historia-palco .arte--direita, .imersivo .historia-palco .arte--esquerda {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 84%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 84%, transparent 100%);
+  }
+  .imersivo .historia-palco { -webkit-mask-image: none; mask-image: none; }
+  .passo, .historia--direita .passo, .historia--esquerda .passo,
+  .passo-fixo, .historia--direita .passo-fixo, .historia--esquerda .passo-fixo {
+    padding: 0 var(--gutter) calc(env(safe-area-inset-bottom) + 88px);
+  }
+  .passo > .painel, .passo-fixo > .painel { width: 100%; max-width: 540px; }
+  .elementos { grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
+  .elementos li { padding: 9px 6px 8px; font-size: 11px; text-align: center; }
+  .elementos b { font-size: 21px; margin-bottom: 4px; }
+  .etapa { grid-template-columns: 34px 1fr; gap: 10px; margin-top: 0; }
+  .etapa-n { font-size: 34px; }
+
+  /* ── Matérias-primas: duas fileiras, mais itens à vista, sem sair da tela ── */
+  .faixa-palco { gap: 5svh; align-content: center; }
+  .faixa-cabecalho { margin-left: var(--gutter); }
+  .faixa-trilho { display: grid; grid-template-rows: auto auto; grid-auto-flow: column; justify-content: start; gap: 12px; }
+  .faixa-trilho li { font-size: clamp(22px, 6.6vw, 30px); padding: .38em .62em; justify-self: start; }
+  .faixa-trilho li:nth-child(even) { margin-left: clamp(28px, 10vw, 56px); }
+
+  /* ── Unidades: mapa grande em cima, endereço embaixo ── */
+  .historia--mapa .historia-palco { place-items: start center; padding: calc(env(safe-area-inset-top) + 78px) var(--gutter) 0; }
+  .mapa { width: 100%; height: 50svh; max-height: none; }
+  .pino text { font-size: 15px; }
+  .mapa-rotulo-estado { font-size: 12px; }
+
+  /* ── Contato ── */
+  .secao--contato { padding: 12vh max(var(--gutter), env(safe-area-inset-right)) 12vh max(var(--gutter), env(safe-area-inset-left)); }
+  .form { gap: 14px; margin-top: 18px; }
+  .campo label { font-size: 14px; }
+  .campo input, .campo textarea { font-size: 16px; min-height: 50px; padding: 13px 14px; }
+  .botao { width: 100%; min-height: 54px; font-size: 16px; }
+  .contato-direto { font-size: 15px; overflow-wrap: anywhere; }
+  .contato-direto a { display: inline-block; padding: 6px 0; }
+  .form-status { font-size: 15px; }
+
+  /* ── Rodapé e botão flutuante ── */
+  .rodape { padding-bottom: calc(env(safe-area-inset-bottom) + 96px); }
+  .rodape-painel { padding: 22px; gap: 12px 24px; }
+  .rodape-painel a { display: inline-block; padding: 4px 0; overflow-wrap: anywhere; }
+  .movimento { min-height: 44px; padding: 0 16px; }
+  .whats { width: 54px; height: 54px; }
+  .whats svg { width: 28px; height: 28px; }
+}
+/* celulares pequenos (320–380 de largura) ou telas baixas */
+@media (max-width: 380px), (max-width: 860px) and (max-height: 700px) {
+  .historia .painel p { font-size: 15px; line-height: 1.5; margin-bottom: .6em; }
+  .historia-palco .arte--direita, .historia-palco .arte--esquerda { height: 56%; }
+  .elementos li { font-size: 10px; }
+  .elementos b { font-size: 18px; }
+  .passo, .historia--direita .passo, .historia--esquerda .passo,
+  .passo-fixo, .historia--direita .passo-fixo, .historia--esquerda .passo-fixo { padding-bottom: calc(env(safe-area-inset-bottom) + 80px); }
+  .momento, .momento--direita { bottom: calc(env(safe-area-inset-bottom) + 84px); }
+}
