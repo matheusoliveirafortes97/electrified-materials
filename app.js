@@ -113,11 +113,9 @@
   }
 
   /* ── Topo, revelar e ano ──────────────────────────────────────────────── */
-  const topo = document.querySelector(".topo");
   const whats = document.querySelector(".whats");
   let formNaTela = false; // o botão flutuante se recolhe para não cobrir o "Enviar"
   const aoRolar = () => {
-    topo && topo.classList.toggle("rolou", scrollY > 40);
     whats && whats.classList.toggle("visivel", scrollY > innerHeight * 0.6 && !formNaTela);
   };
   const formEl = document.querySelector(".form");
@@ -129,32 +127,8 @@
     if (e.isIntersecting) { e.target.classList.add("visto"); io.unobserve(e.target); }
   }), { threshold: 0.18 });
   document.querySelectorAll(".revelar").forEach((el) => io.observe(el));
-  document.querySelectorAll("[data-ano]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
-  /* ── r18 · Menu do celular: abre em tela cheia, fecha no link, no Esc ou no botão ── */
-  const botaoMenu = document.querySelector(".menu-botao");
-  const menu = document.getElementById("menu-principal");
-  if (botaoMenu && menu) {
-    const raiz = document.documentElement;
-    const focaveis = () => [botaoMenu, ...menu.querySelectorAll("a, button")];
-    const abrir = (sim) => {
-      raiz.classList.toggle("menu-aberto", sim);
-      botaoMenu.setAttribute("aria-expanded", String(sim));
-      if (sim) setTimeout(() => menu.querySelector("a")?.focus({ preventScroll: true }), 80);
-    };
-    botaoMenu.addEventListener("click", () => abrir(!raiz.classList.contains("menu-aberto")));
-    menu.addEventListener("click", (e) => { if (e.target.closest("a")) abrir(false); });
-    addEventListener("keydown", (e) => {
-      if (!raiz.classList.contains("menu-aberto")) return;
-      if (e.key === "Escape") { abrir(false); botaoMenu.focus(); }
-      if (e.key === "Tab") { // o foco fica dentro do menu aberto
-        const f = focaveis().filter((el) => el.offsetParent !== null), i = f.indexOf(document.activeElement);
-        if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
-        else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
-      }
-    });
-    matchMedia("(max-width: 860px)").addEventListener("change", (m) => { if (!m.matches) abrir(false); });
-  }
+  /* r20: menu do celular e dropdown passaram para comum.js */
 
   /* ── WhatsApp ─────────────────────────────────────────────────────────── */
   if (whats && S.whatsapp) {

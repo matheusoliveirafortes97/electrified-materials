@@ -1,32 +1,8 @@
 /* Scrollytelling EMCO: idioma, capítulos com palco fixo, faixa horizontal e mapa. */
 (() => {
   const raiz = document.documentElement;
-  /* Movimento: ligado por padrão (é a rolagem do visitante que move as cenas).
-     Só fica estático se o visitante escolher "Reduzir movimento" no rodapé. */
-  const reduzir = localStorage.getItem("emco-movimento") === "reduzido";
-  window.EMCO_REDUZIR = reduzir;
-  raiz.classList.toggle("mov-reduzido", reduzir);
-  document.querySelectorAll(".movimento").forEach((b) => {
-    b.setAttribute("aria-pressed", String(reduzir));
-    if (reduzir) b.innerHTML = '<span class="en">Turn motion on</span><span class="pt">Ativar movimento</span>';
-    b.addEventListener("click", () => {
-      localStorage.setItem("emco-movimento", reduzir ? "normal" : "reduzido");
-      location.reload();
-    });
-  });
-
-  /* ── Idioma EN/PT ─────────────────────────────────────────────────────── */
-  const salvo = localStorage.getItem("emco-idioma");
-  const inicial = salvo || (/^pt/i.test(navigator.language || "") ? "pt" : "en");
-  const aplicar = (l) => {
-    raiz.dataset.lang = l;
-    raiz.lang = l === "pt" ? "pt-BR" : "en";
-    localStorage.setItem("emco-idioma", l);
-  };
-  aplicar(inicial);
-  document.querySelectorAll(".idioma").forEach((b) =>
-    b.addEventListener("click", () => aplicar(raiz.dataset.lang === "pt" ? "en" : "pt"))
-  );
+  /* r20: movimento e idioma passaram para comum.js (valem em todas as páginas). */
+  const reduzir = !!window.EMCO_REDUZIR;
 
   /* ── Capítulos: o passo no centro da tela escolhe o quadro/pino ativo ─── */
   document.querySelectorAll(".historia").forEach((cap) => {

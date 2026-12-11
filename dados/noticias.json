@@ -1,0 +1,118 @@
+{
+  "_como_editar": "Newsroom do site. Para publicar uma notícia nova, acrescente um item na lista certa (press, media ou video) e salve. A página ordena por data (mais nova primeiro). Datas no formato AAAA-MM-DD. Em 'media', 'fonte' é o veículo e 'resumo' o trecho exibido. Em 'video', 'youtube' é o código do vídeo (o que vem depois de watch?v= ou youtu.be/). Depois de editar, rode 'python ferramentas/paginas.py' na pasta do projeto para atualizar também a versão estática (SEO); sem isso a página já mostra a notícia nova pelo JavaScript.",
+  "press": [
+    {
+      "data": "2026-09-21",
+      "titulo": "American Resources Corporation's Electrified Materials Signs Binding LOI to Acquire Blackion, Expanding Critical Materials and Battery Supply Chain Platform",
+      "url": "https://feeds.issuerdirect.com/news-release.html?newsid=5387822952657672&symbol=AREC"
+    },
+    {
+      "data": "2026-09-08",
+      "titulo": "American Resources Corporation, ReElement Technologies and Electrified Materials Announce September Conference Participation",
+      "url": "https://feeds.issuerdirect.com/news-release.html?newsid=8178398902721856&symbol=AREC"
+    },
+    {
+      "data": "2026-08-10",
+      "titulo": "American Resources CEO Mark Jensen Attends U.S. Department of State Mining Roundtable Hosted by President Donald J. Trump and Secretary Marco Rubio",
+      "url": "https://feeds.issuerdirect.com/news-release.html?newsid=5955754251311539&symbol=AREC"
+    },
+    {
+      "data": "2026-07-16",
+      "titulo": "American Resources' Electrified Materials Announces Closing of its Previously Announced Private Placement for Gross Proceeds of $9.5 Million",
+      "url": "https://feeds.issuerdirect.com/news-release.html?newsid=7462307306144681&symbol=AREC"
+    },
+    {
+      "data": "2026-06-17",
+      "titulo": "American Resources Corporation's Electrified Materials Joins NAATBatt International",
+      "url": "https://www.accessnewswire.com/newsroom/en/metals-and-mining/american-resources-corporations-electrified-materials-joins-naatbatt-internationa-1178441"
+    },
+    {
+      "data": "2026-06-01",
+      "titulo": "American Resources Announces June Conference and Event Schedule",
+      "url": "https://www.accessnewswire.com/newsroom/en/metals-and-mining/american-resources-announces-june-conference-and-event-schedule-1172138"
+    },
+    {
+      "data": "2026-05-28",
+      "titulo": "American Resources' Electrified Materials Procures Initial Battery Shredding Line to Advance Economically Viable Circular Supply Chain for Lithium-Ion-Based Critical Minerals",
+      "url": "https://feeds.issuerdirect.com/news-release.html?newsid=7731358127874473&symbol=AREC"
+    },
+    {
+      "data": "2026-03-06",
+      "titulo": "American Resources' Electrified Materials Expands Processing Capacity to Scale Domestic Circular Supply Chain for Rare Earth Elements and Critical Minerals",
+      "url": "https://feeds.issuerdirect.com/news-release.html?newsid=8666443685794701&symbol=AREC"
+    },
+    {
+      "data": "2026-01-23",
+      "titulo": "American Resources' Electrified Materials Commences Initial 2026 Shipments of End-of-Life Lithium-Ion Batteries, Advancing U.S. Circular Critical Minerals Supply Chain",
+      "url": "https://feeds.issuerdirect.com/news-release.html?newsid=7323893769422018&symbol=AREC"
+    }
+  ],
+  "media": [
+    {
+      "data": "2026-10-13",
+      "fonte": "Battery Recycling and Reuse 2027",
+      "titulo": "Why Build Battery Services When Blackion Can Be Bought?",
+      "resumo": "Electrified Materials wants to bring a commercial partner inside its battery materials business. On 21 September 2026, it announced a binding letter of intent to acquire Blackion in an all-stock transaction valued at about $13.2 million. Definitive agreements and approvals are still required.",
+      "url": "https://www.usa.ev-battery-recycling.com/news/why-build-battery-services-when-blackion-can-be-bought?"
+    },
+    {
+      "data": "2026-09-21",
+      "fonte": "Citybiz",
+      "titulo": "American Resources’ Electrified Materials to Acquire Blackion in $13.2M Stock Deal",
+      "resumo": "American Resources Corporation (Nasdaq: AREC) said its majority-owned subsidiary, Electrified Materials Corporation, has signed a binding letter of intent to acquire Blackion LLC in an all-stock transaction valued at approximately $13.2 million, expanding its critical materials and lithium-ion battery supply chain platform.",
+      "url": "https://www.citybiz.co/article/906184/american-resources-electrified-materials-to-acquire-blackion-in-13-2m-stock-deal/"
+    },
+    {
+      "data": "2026-05-29",
+      "fonte": "Metal Tech News",
+      "titulo": "EMCO adds lithium battery recycle line",
+      "resumo": "New equipment will help recover battery materials for domestic refining. Expanding a domestic critical minerals recycling chain already built across magnets, electronic waste, and recovered metals, American Resources Corp. subsidiary Electrified Materials Corp. (EMCO) has procured its first battery shredding line, adding the machinery needed to break down end-of-life lithium-ion batteries so their critical materials can be recovered and refined domestically.",
+      "url": "https://www.metaltechnews.com/story/2026/06/03/tech-metals/emco-adds-lithium-battery-recycle-line/2779.html"
+    },
+    {
+      "data": "2026-05-28",
+      "fonte": "Proactive Investors",
+      "titulo": "American Resources' EMCO unit procures battery shredding line to target LFP recycling market",
+      "resumo": "American Resources Corp (NASDAQ:AREC) said its Electrified Materials Corporation subsidiary has procured its first battery shredding line, expanding the company's ability to process lithium-ion batteries and produce conditioned feedstocks for downstream refining.",
+      "url": "https://www.proactiveinvestors.co.uk/companies/news/1093051/american-resources-emco-unit-procures-battery-shredding-line-to-target-lfp-recycling-market-1093051.html"
+    },
+    {
+      "data": "2026-03-12",
+      "fonte": "Recycling Today",
+      "titulo": "Electrified Materials adds processing capacity",
+      "resumo": "American Resources Corp., Fishers, Indiana, says its wholly owned subsidiary Electrified Materials Corp. (EMCO), has expanded its preprocessing capabilities by procuring additional equipment and processing capacity at its Indiana facility. The new processing line expands metals and minerals recycler EMCO's ability to aggregate, process and condition magnet materials, copper, aluminum and ferrous metals recovered from end-of-life products and manufacturing scrap. These materials include rare earth elements (REE) and critical mineral feedstocks that will be conditioned into optimal forms for refining, American Resources Corp. says.",
+      "url": "https://www.recyclingtoday.com/news/electrified-materials-adds-processing-capacity/"
+    },
+    {
+      "data": "2026-03-11",
+      "fonte": "Recycling International",
+      "titulo": "Indiana expansion heralds circular US rare earth recycling",
+      "resumo": "American Resources Corporation (AMC) has expanded the pre-processing capabilities at its Indiana facility, saying it is a major step in building a fully domestic circular life-cycle solution in the US for rare earth elements and critical minerals. The new line at Fishers, operated by subsidiary Electrified Materials Corporation (EMC), expands the group’s ability to aggregate, process and condition magnet materials, copper, aluminium and ferrous metals recovered from end-of-life products and manufacturing scrap. The feedstock includes rare earth element and critical minerals.",
+      "url": "https://recyclinginternational.com/commodities/non-ferrous-metals-recycling/indiana-expansion-heralds-circular-us-rare-earth-recycling/63566/"
+    },
+    {
+      "data": "2026-01-23",
+      "fonte": "Proactive Investors",
+      "titulo": "American Resources’ Electrified Materials starts receiving battery shipments at Indiana site",
+      "resumo": "American Resources Corp (NASDAQ:AREC) announced that its wholly owned subsidiary, Electrified Materials Corporation (EMCO), has begun receiving initial shipments of end-of-life lithium-ion batteries for 2026 at its Noblesville, Indiana, disposition site. The company said the batteries are sourced from both domestic and international partners, and include a range of chemistries such as lithium iron phosphate (LFP) as well as nickel- and cobalt-bearing systems.",
+      "url": "https://www.proactiveinvestors.com/companies/news/1086172/american-resources-electrified-materials-starts-receiving-battery-shipments-at-indiana-site-1086172.html"
+    },
+    {
+      "data": "2025-07-19",
+      "fonte": "Yahoo Tech",
+      "titulo": "High-tech company launches innovative project that will change future of EV batteries: 'Marks a key milestone'",
+      "resumo": "Charged Electric Vehicle magazine reported on a development that will help EV battery recycling. The recycling advancement \"marks a key milestone in scaling our recycling and refining partnership with ReElement Technologies,\" Mark Jensen, chairman and CEO of American Resources, said. Indiana-based Electrified Materials, a subsidiary of American Resources, was granted a Resource Conservation and Recovery Act permit that allows the company to preprocess and recycle products that contain copper, aluminum, and primarily iron metals as well as minerals and rare earth elements. The Environmental Protection Agency and the Indiana Department of Environmental Management issued the permit.",
+      "url": "https://tech.yahoo.com/transportation/articles/high-tech-company-launches-innovative-113000465.html"
+    }
+  ],
+  "video": [
+    {
+      "data": "2026-09-23",
+      "titulo": "American Resources’ Mark Jensen Builds a Critical Minerals Ecosystem Using “Platform Orchestration”",
+      "fonte": "InvestorNews",
+      "youtube": "IlGxVSKz2Yo",
+      "url": "https://youtu.be/IlGxVSKz2Yo",
+      "capa": "assets/paginas/noticias/video-IlGxVSKz2Yo.webp"
+    }
+  ]
+}

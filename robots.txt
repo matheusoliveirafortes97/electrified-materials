@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://matheusoliveirafortes97.github.io/electrified-materials/sitemap.xml

@@ -6,9 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Electrified Materials Corporation (EMCO) · Battery, magnet and strategic metal recovery</title>
   <meta name="description" content="EMCO aggregates, pre-processes and conditions end-of-life batteries, rare earth magnets and strategic metals for the U.S. critical mineral supply chain. Fishers and Marion, Indiana · Hazard, Kentucky.">
+  <link rel="canonical" href="https://matheusoliveirafortes97.github.io/electrified-materials/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://matheusoliveirafortes97.github.io/electrified-materials/">
   <meta property="og:title" content="Electrified Materials Corporation (EMCO)">
   <meta property="og:description" content="End-of-life batteries, magnets and strategic metals, captured and conditioned for U.S. manufacturing.">
-  <meta property="og:image" content="assets/frames/desktop/f_0001.webp">
+  <meta property="og:image" content="https://matheusoliveirafortes97.github.io/electrified-materials/assets/frames/desktop/f_0001.webp">
   <meta name="theme-color" content="#f2f4f7">
   <link rel="icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,21 +19,27 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/frames/desktop/f_0001.webp">
   <link rel="stylesheet" href="estilo.css?v=r18">
+  <link rel="stylesheet" href="paginas.css?v=r20">
+  <script>try{var l=localStorage.getItem('emco-idioma');if(l)document.documentElement.dataset.lang=l}catch(e){}</script>
 </head>
 <body>
 
 <a class="pular" href="#conteudo"><span class="en">Skip to content</span><span class="pt">Pular para o conteúdo</span></a>
 
 <header class="topo">
-  <a href="#inicio" class="marca" aria-label="Electrified Materials Corporation">
+  <a href="./" class="marca" aria-label="Electrified Materials Corporation · Home">
     <img src="assets/logo.png" alt="Electrified Materials" class="marca-logo" width="223" height="126">
   </a>
-  <!-- r18: no celular o menu vira uma tela própria aberta pelo botão (desktop sem mudança) -->
   <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal"><span class="menu-botao-linhas" aria-hidden="true"><i></i><i></i></span><span class="en">Menu</span><span class="pt">Menu</span></button>
-  <nav class="menu" id="menu-principal" aria-label="Sections">
-    <a href="#segmentos"><span class="en">Segments</span><span class="pt">Segmentos</span></a>
-    <a href="#processo"><span class="en">Process</span><span class="pt">Processo</span></a>
-    <a href="#unidades"><span class="en">Locations</span><span class="pt">Unidades</span></a>
+  <nav class="menu" id="menu-principal" aria-label="Main">
+    <a href="about/" class="menu-link"><span class="en">About</span><span class="pt">Sobre</span></a>
+    <div class="menu-grupo">
+      <button class="menu-pai" type="button" aria-expanded="false" aria-controls="submenu-segmentos"><span class="en">Market Segments</span><span class="pt">Segmentos</span><svg class="chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <ul class="submenu" id="submenu-segmentos"><li><a href="batterymaterials/"><span class="en">Battery Materials</span><span class="pt">Materiais de bateria</span></a></li><li><a href="magnets/"><span class="en">Magnets</span><span class="pt">Ímãs</span></a></li><li><a href="strategic/"><span class="en">Strategic</span><span class="pt">Estratégicos</span></a></li></ul>
+    </div>
+    <a href="team/" class="menu-link"><span class="en">Team</span><span class="pt">Equipe</span></a>
+    <a href="newsroom/" class="menu-link"><span class="en">Newsroom</span><span class="pt">Notícias</span></a>
+    <a href="investors/" class="menu-link"><span class="en">Investors</span><span class="pt">Investidores</span></a>
     <button class="idioma" type="button" aria-label="Mudar para português / Switch to English"><span class="en">PT</span><span class="pt">EN</span></button>
     <a href="#contato" class="menu-cta"><span class="en">Contact</span><span class="pt">Contato</span></a>
   </nav>
@@ -95,6 +104,7 @@
           <h2>Battery Materials</h2>
           <p><span class="en">End-of-life batteries, battery waste and black mass. LFP and NMC chemistries, from EVs and hybrids to e-bikes and phones.</span><span class="pt">Baterias em fim de vida, resíduos de bateria e black mass. Químicas LFP e NMC, de veículos elétricos e híbridos a e-bikes e celulares.</span></p>
           <ul class="elementos"><li><b translate="no" class="notranslate">Li</b>Lithium</li><li><b translate="no" class="notranslate">Co</b>Cobalt</li><li><b translate="no" class="notranslate">Ni</b>Nickel</li><li><b translate="no" class="notranslate">Mn</b>Manganese</li></ul>
+          <p class="painel-link"><a class="link-seta" href="batterymaterials/"><span class="en">Explore Battery Materials</span><span class="pt">Conheça Materiais de bateria</span><svg class="seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
         </div></div>
       </div>
       <div class="passo passo--longo" data-quadro="1" id="processo">
@@ -236,13 +246,24 @@
 </main>
 
 <footer class="rodape">
-  <div class="painel rodape-painel">
-    <img src="assets/logo.png" alt="Electrified Materials" class="rodape-logo" width="223" height="126" loading="lazy">
-    <span>Electrified Materials Corporation · Fishers, Indiana</span>
-    <span><a href="tel:+13178559926">+1 (317) 855-9926</a> · <a href="mailto:info@electrifiedmaterials.com">info@electrifiedmaterials.com</a></span>
-    <span class="rodape-nota"><span class="en">Images are illustrative and do not depict EMCO facilities.</span><span class="pt">Imagens ilustrativas; não retratam instalações da EMCO.</span></span>
-    <button class="movimento" type="button" aria-pressed="false"><span class="en">Reduce motion</span><span class="pt">Reduzir movimento</span></button>
-    <span>© <span data-ano></span> Electrified Materials Corporation</span>
+  <div class="painel rodape-painel rodape-grade">
+    <div class="rodape-marca">
+      <a href="./" aria-label="Electrified Materials Corporation · Home"><img src="assets/logo.png" alt="Electrified Materials" class="rodape-logo" width="223" height="126" loading="lazy"></a>
+      <p><span class="en">Recycling end of life products with highly innovative solutions.</span><span class="pt">Reciclagem de produtos em fim de vida com soluções altamente inovadoras.</span></p>
+      <div class="rodape-social"><a href="https://www.linkedin.com/company/electrifiedmaterials" target="_blank" rel="noopener" aria-label="EMCO on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.16-.02-2.64-1.6-2.64-1.62 0-1.86 1.26-1.86 2.56v4.92h-4v-11Z"/></svg></a><a href="https://x.com/electrifiedmat" target="_blank" rel="noopener" aria-label="EMCO on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.75 3h3.07l-6.71 7.67L22 21h-6.18l-4.84-6.33L5.44 21H2.37l7.18-8.2L2 3h6.34l4.37 5.78L17.75 3Zm-1.08 16.2h1.7L7.4 4.73H5.58L16.67 19.2Z"/></svg></a><a href="https://www.facebook.com/electrifiedmaterials" target="_blank" rel="noopener" aria-label="EMCO on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.53l.38-2.93H13.5V8.7c0-.85.24-1.43 1.45-1.43h1.55V4.65a20.7 20.7 0 0 0-2.26-.12c-2.24 0-3.77 1.37-3.77 3.88v2.16H7.94v2.93h2.53V21h3.03Z"/></svg></a></div>
+    </div>
+    <nav class="rodape-col" aria-label="Company"><h2><span class="en">Company</span><span class="pt">Empresa</span></h2><ul><li><a href="about/"><span class="en">About</span><span class="pt">Sobre</span></a></li><li><a href="team/"><span class="en">Team</span><span class="pt">Equipe</span></a></li><li><a href="newsroom/"><span class="en">Newsroom</span><span class="pt">Notícias</span></a></li><li><a href="investors/"><span class="en">Investors</span><span class="pt">Investidores</span></a></li></ul></nav>
+    <nav class="rodape-col" aria-label="Market Segments"><h2><span class="en">Market Segments</span><span class="pt">Segmentos</span></h2><ul><li><a href="batterymaterials/"><span class="en">Battery Materials</span><span class="pt">Materiais de bateria</span></a></li><li><a href="magnets/"><span class="en">Magnets</span><span class="pt">Ímãs</span></a></li><li><a href="strategic/"><span class="en">Strategic</span><span class="pt">Estratégicos</span></a></li></ul></nav>
+    <div class="rodape-col rodape-col--larga"><h2><span class="en">Locations</span><span class="pt">Unidades</span></h2><ul class="rodape-unidades"><li><b><span class="en">Corporate Office</span><span class="pt">Escritório corporativo</span></b><address>12115 Visionary Way, Suite 174<br>Fishers, IN 46038</address></li><li><b><span class="en">Commercial Plant</span><span class="pt">Planta comercial</span></b><address>3301 South Adams Street<br>Marion, IN 46953</address></li><li><b><span class="en">Recycling Facility</span><span class="pt">Unidade de reciclagem</span></b><address>1801 S 8th St<br>Noblesville, IN 46060</address></li></ul></div>
+    <div class="rodape-col rodape-col--larga"><h2><span class="en">Get in touch</span><span class="pt">Contato</span></h2><ul>
+      <li><a href="tel:+13178559926">+1 (317) 855-9926</a></li>
+      <li><a href="mailto:info@electrifiedmaterials.com">info@electrifiedmaterials.com</a></li>
+      <li><a href="#contato"><span class="en">Contact form</span><span class="pt">Formulário de contato</span></a></li></ul></div>
+    <div class="rodape-base">
+      <span>© <span data-ano>2026</span> Electrified Materials Corporation</span>
+      <span class="rodape-nota"><span class="en">Images are illustrative and do not depict EMCO facilities.</span><span class="pt">Imagens ilustrativas; não retratam instalações da EMCO.</span></span>
+      <button class="movimento" type="button" aria-pressed="false"><span class="en">Reduce motion</span><span class="pt">Reduzir movimento</span></button>
+    </div>
   </div>
 </footer>
 
@@ -251,6 +272,7 @@
 </a>
 
 <script src="config.js?v=r18"></script>
+<script src="comum.js?v=r20"></script>
 <script src="camera.js?v=r18"></script>
 <script src="historia.js?v=r18"></script>
 <script src="travessia.js?v=r18"></script>
